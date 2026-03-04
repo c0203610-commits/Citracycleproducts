@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citra Cycle | Premium Bio-Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root { --citrus: #FF8C00; --leaf: #2E7D32; --cream: #FFFDF5; --dark: #333; }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background: var(--cream); color: var(--dark); scroll-behavior: smooth; }
+        header { background: white; padding: 15px; text-align: center; border-bottom: 3px solid var(--citrus); position: sticky; top: 0; z-index: 100; }
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.ibb.co/ycwM95CM/silk-red.png'); 
+            background-size: cover; background-position: center; height: 40vh; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .section { padding: 30px 15px; max-width: 1100px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .card { background: white; padding: 10px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; position: relative; }
+        .card img { width: 100%; border-radius: 8px; height: 160px; object-fit: cover; }
+        .badge { background: #e74c3c; color: white; font-size: 0.6rem; padding: 4px 8px; border-radius: 4px; position: absolute; top: 10px; left: 10px; font-weight: bold; }
+        
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); overflow-y: auto; }
+        .modal-content { background: white; margin: 5% auto; padding: 25px; border-radius: 20px; width: 85%; max-width: 450px; position: relative; }
+        .close { position: absolute; right: 20px; top: 10px; font-size: 35px; color: #999; cursor: pointer; }
+        #modal-img { width: 100%; border-radius: 15px; height: 300px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        .variations { margin-top: 20px; padding: 15px; background: #fdf2e9; border-radius: 12px; }
+        .color-dots { display: flex; gap: 12px; margin-top: 10px; }
+        .dot { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #eee; cursor: pointer; }
+        
+        .contact-footer { background: var(--leaf); color: white; padding: 20px; border-radius: 12px; margin-top: 20px; text-align: center; }
+        .contact-footer a { color: white; font-weight: bold; text-decoration: none; }
+        footer { padding: 40px; text-align: center; font-size: 0.8rem; color: #888; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="color: var(--citrus); margin:0; font-size: 1.5rem;">CITRA CYCLE</h1>
+    <p style="margin:0; font-size: 0.7rem; letter-spacing: 2px;">FROM PEEL TO PURPOSE</p>
+</header>
+
+<section class="hero">
+    <h1 style="font-family: 'Playfair Display';">The Future of Citrus</h1>
+    <p>Zero Waste Innovation</p>
+</section>
+
+<section class="section">
+    <div class="grid">
+        <div class="card" onclick="openSilk()">
+            <span class="badge">NEWLY LAUNCHED</span>
+            <img src="https://i.ibb.co/BV1DRZ7R/silk-orange.png" alt="Citrus Silk">
+            <h3>Citrus Silk</h3>
+            <p style="color: var(--leaf); font-weight: bold;">₹1,800/m</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Bio-Pod Packaging', 'https://i.ibb.co/Xxv3fZq3/bio-pods.png', 'B2B Custom', '<li>Molded citrus pulp packaging</li><li>Features Citra Cycle official logo</li><li>100% Home compostable</li>')">
+            <img src="https://i.ibb.co/Xxv3fZq3/bio-pods.png" alt="Bio Pods">
+            <h3>Bio-Pods</h3>
+            <p style="color: var(--leaf); font-weight: bold;">Custom Quote</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Vitamin C Serum', 'https://i.ibb.co/Sw6ZQ3Vd/serum.png', '₹850', '<li>Pure citrus extract in glass bottle</li><li>Natural brightening & antioxidant</li>')">
+            <img src="https://i.ibb.co/Sw6ZQ3Vd/serum.png" alt="Serum">
+            <h3>C-Serum</h3>
+            <p style="color: var(--leaf); font-weight: bold;">₹850</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Citrus Oil Ink', 'https://i.ibb.co/d0TK44xG/ink.png', 'B2B Wholesale', '<li>Non-toxic bio-ink</li><li>Extracted from waste citrus oils</li>')">
+            <img src="https://i.ibb.co/d0TK44xG/ink.png" alt="Oil Ink">
+            <h3>Citrus Oil Ink</h3>
+            <p style="color: var(--leaf); font-weight: bold;">Enquire</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Aroma Soy Candle', 'https://i.ibb.co/VYhcY36M/candle.png', '₹450', '<li>Essential oils & soy wax</li><li>Sustainable home fragrance</li>')">
+            <img src="https://i.ibb.co/VYhcY36M/candle.png" alt="Candle">
+            <h3>Aroma Candle</h3>
+            <p style="color: var(--leaf); font-weight: bold;">₹450</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Snack Powder', 'https://i.ibb.co/0VQ15T1V/powder.png', '₹400', '<li>High-fiber albedo nutrition</li><li>Perfect for healthy smoothies</li>')">
+            <img src="https://i.ibb.co/0VQ15T1V/powder.png" alt="Powder">
+            <h3>Snack Powder</h3>
+            <p style="color: var(--leaf); font-weight: bold;">₹400</p>
+        </div>
+
+        <div class="card" onclick="showProduct('Eco-Loofah', 'https://i.ibb.co/8nMDJdCD/loofah.png', '₹350', '<li>Biodegradable fibrous scrub</li><li>Gentle on skin and planet</li>')">
+            <img src="https://i.ibb.co/8nMDJdCD/loofah.png" alt="Loofah">
+            <h3>Eco-Loofah</h3>
+            <p style="color: var(--leaf); font-weight: bold;">₹350</p>
+        </div>
+    </div>
+</section>
+
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modal-img" src="" alt="">
+        <h2 id="modal-title" style="font-family: 'Playfair Display', serif;"></h2>
+        <div id="modal-price" style="color: var(--leaf); font-weight: bold; font-size: 1.3rem;"></div>
+        
+        <div id="silk-section" class="variations" style="display:none;">
+            <p><strong>Select Variety:</strong></p>
+            <div class="color-dots">
+                <div class="dot" style="background: #D32F2F;" onclick="changeSilk('Ruby Red Citrus Silk', 'https://i.ibb.co/ycwM95CM/silk-red.png')"></div>
+                <div class="dot" style="background: #2E7D32;" onclick="changeSilk('Leaf Green Citrus Silk', 'https://i.ibb.co/bjbRWjxM/silk-green.png')"></div>
+                <div class="dot" style="background: #FFFFFF;" onclick="changeSilk('Pearl White Citrus Silk', 'https://i.ibb.co/yF8JnqP4/silk-white.png')"></div>
+                <div class="dot" style="background: #FF8C00;" onclick="changeSilk('Golden Orange Citrus Silk', 'https://i.ibb.co/BV1DRZ7R/silk-orange.png')"></div>
+            </div>
+            <p style="font-size: 0.8rem; margin-top:10px;">Price: 1m (₹1800) | 3m (₹5100) | 5m (₹8000)</p>
+        </div>
+
+        <p><strong>Features:</strong></p>
+        <ul id="modal-features" style="font-size: 0.9rem;"></ul>
+        
+        <div class="contact-footer">
+            <p style="margin:0; font-size: 0.8rem;">Orders & Enquiry:</p>
+            <a href="mailto:citruscycle111@gmail.com">citruscycle111@gmail.com</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showProduct(title, img, price, features) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-img').src = img;
+        document.getElementById('modal-price').innerText = price;
+        document.getElementById('modal-features').innerHTML = features;
+        document.getElementById('silk-section').style.display = "none";
+        document.getElementById('productModal').style.display = "block";
+    }
+
+    function openSilk() {
+        showProduct('Citrus Silk', 'https://i.ibb.co/BV1DRZ7R/silk-orange.png', 'From ₹1,800/m', '<li>Bio-textile from citrus waste</li><li>Vegan and cruelty-free</li>');
+        document.getElementById('silk-section').style.display = "block";
+    }
+
+    function changeSilk(name, img) {
+        document.getElementById('modal-title').innerText = name;
+        document.getElementById('modal-img').src = img;
+    }
+
+    function closeModal() { document.getElementById('productModal').style.display = "none"; }
+</script>
+</body>
+</html>
